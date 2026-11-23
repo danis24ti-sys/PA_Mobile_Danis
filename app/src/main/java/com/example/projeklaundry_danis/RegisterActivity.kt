@@ -5,9 +5,15 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.projeklaundry_danis.data.api.SupabaseApiClient
+import com.example.projeklaundry_danis.data.model.UserModel
 import com.example.projeklaundry_danis.databinding.ActivityRegisterBinding
+import com.google.gson.JsonParseException
+import kotlinx.coroutines.launch
+import java.io.IOException
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -49,15 +55,50 @@ class RegisterActivity : AppCompatActivity() {
             } else if (!binding.cbTerms.isChecked) {
                 Toast.makeText(this, "Anda harus menyetujui Syarat & Ketentuan", Toast.LENGTH_SHORT).show()
             } else {
-                // Kirim semua data dari 5 inputan (Nama, No. HP, Username, Email, Password) ke OtpActivity
-                val intent = Intent(this, OtpActivity::class.java).apply {
-                    putExtra("EXTRA_FULL_NAME", fullName)
-                    putExtra("EXTRA_PHONE", phone)
-                    putExtra("EXTRA_USERNAME", username)
-                    putExtra("EXTRA_EMAIL", email)
-                    putExtra("EXTRA_PASSWORD", password)
+                binding.btnRegister.isEnabled = false
+                lifecycleScope.launch {
+                    try {
+                        val response = SupabaseApiClient.service.registerUser(
+                            UserModel(
+                                nama = fullName,
+                                email = email,
+                                password = password,
+                                no_hp = phone
+                            )
+                        )
+                        if (response.isSuccessful) {
+                            val intent = Intent(this@RegisterActivity, OtpActivity::class.java).apply {
+                                putExtra("EXTRA_FULL_NAME", fullName)
+                                putExtra("EXTRA_PHONE", phone)
+                                putExtra("EXTRA_USERNAME", username)
+                                putExtra("EXTRA_EMAIL", email)
+                                putExtra("EXTRA_PASSWORD", password)
+                            }
+                            startActivity(intent)
+                        } else {
+                            val details = response.errorBody()?.string()?.takeIf(String::isNotBlank)
+                            Toast.makeText(
+                                this@RegisterActivity,
+                                details ?: "Registrasi gagal (${response.code()})",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    } catch (error: IOException) {
+                        Toast.makeText(
+                            this@RegisterActivity,
+                            "Tidak dapat menghubungi server. Periksa koneksi internet.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    } catch (error: JsonParseException) {
+                        Toast.makeText(
+                            this@RegisterActivity,
+                            "Format data dari server tidak valid.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    } finally {
+                        binding.btnRegister.isEnabled = true
+                    }
                 }
-                startActivity(intent)
             }
         }
 

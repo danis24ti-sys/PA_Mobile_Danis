@@ -7,4 +7,12 @@
     <string name="btn_start">Mulai sekarang</string>
     <string name="btn_website">Kunjungi Website Layanan</string>
     <string name="dark_mode">Mode Gelap</string>
+    <string name="product_image">Product image</string>
+    <string name="tutorial_illustration">Tutorial illustration</string>
+    <string name="tutorial_title_1">Laundry made easy</string>
+    <string name="tutorial_description_1">Choose the laundry service that fits your needs.</string>
+    <string name="tutorial_title_2">Schedule a pickup</string>
+    <string name="tutorial_description_2">Set a convenient time and we will take care of the rest.</string>
+    <string name="tutorial_title_3">Track your order</string>
+    <string name="tutorial_description_3">Follow your laundry from pickup to delivery.</string>
 </resources>

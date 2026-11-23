@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.projeklaundry_danis.databinding.ActivityHomeBinding
+import com.example.projeklaundry_danis.pertemuan_11.TabCFragment
 
 class HomeActivity : AppCompatActivity() {
 
@@ -41,6 +42,10 @@ class HomeActivity : AppCompatActivity() {
                     loadFragment(ServicesFragment())
                     true
                 }
+                R.id.nav_products -> {
+                    loadFragment(TabCFragment())
+                    true
+                }
                 R.id.nav_orders -> {
                     loadFragment(OrdersFragment())
                     true
@@ -52,6 +57,10 @@ class HomeActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    fun openProducts() {
+        binding.bottomNav.selectedItemId = R.id.nav_products
     }
 
     private fun loadFragment(fragment: Fragment) {
