@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation(libs.material)
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation("io.coil-kt:coil:2.7.0")
     implementation("com.tbuonomo:dotsindicator:5.1.0")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")

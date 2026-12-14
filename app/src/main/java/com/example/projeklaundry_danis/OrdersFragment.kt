@@ -6,7 +6,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -14,10 +16,14 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.projeklaundry_danis.data.api.SupabaseApiClient
 import com.example.projeklaundry_danis.data.model.OrderModel
 import com.example.projeklaundry_danis.databinding.FragmentOrdersBinding
-import com.google.gson.JsonParseException
+import com.example.projeklaundry_danis.utils.QrCodeHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.gson.JsonParseException
+import com.google.zxing.WriterException
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.text.NumberFormat
+import java.util.Locale
 
 class OrdersFragment : Fragment() {
     private var _binding: FragmentOrdersBinding? = null
@@ -37,12 +43,63 @@ class OrdersFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         ordersAdapter = OrdersAdapter(
             onEdit = ::showOrderDialog,
-            onDelete = ::confirmDeleteOrder
+            onDelete = ::confirmDeleteOrder,
+            onQrCode = ::showQrCodeDialog
         )
         binding.ordersRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.ordersRecyclerView.adapter = ordersAdapter
         binding.addOrderButton.setOnClickListener { showOrderDialog(null) }
         loadOrders()
+    }
+
+    private fun showQrCodeDialog(order: OrderModel) {
+        val context = requireContext()
+        val qrContent =
+            "LAUNDRY-ORDER | ID: ${order.id} | Nama: ${order.nama_pelanggan} | " +
+                "Layanan: ${order.jenis_layanan} | Total: Rp${order.total_harga} | " +
+                "Status: ${order.status}"
+        val qrCode = try {
+            QrCodeHelper.generateQrCode(qrContent)
+        } catch (error: WriterException) {
+            Toast.makeText(context, "Gagal membuat QR Code pesanan", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val density = resources.displayMetrics.density
+        val content = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+            val horizontalPadding = (20 * density).toInt()
+            setPadding(horizontalPadding, (8 * density).toInt(), horizontalPadding, 0)
+        }
+        val qrImage = ImageView(context).apply {
+            setImageBitmap(qrCode)
+            contentDescription = "QR Code pesanan ${order.id ?: "-"}"
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+        content.addView(
+            qrImage,
+            LinearLayout.LayoutParams((240 * density).toInt(), (240 * density).toInt())
+        )
+        val totalFormatted =
+            NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID")).format(order.total_harga)
+        content.addView(
+            TextView(context).apply {
+                text = "ID Pesanan: ${order.id ?: "-"}\n" +
+                    "Nama Pelanggan: ${order.nama_pelanggan}\n" +
+                    "Jenis Layanan: ${order.jenis_layanan}\n" +
+                    "Total Harga: $totalFormatted\n" +
+                    "Status: ${order.status}"
+                textSize = 14f
+                setPadding(0, (12 * density).toInt(), 0, (8 * density).toInt())
+            }
+        )
+
+        MaterialAlertDialogBuilder(context)
+            .setTitle("QR Code Pesanan")
+            .setView(content)
+            .setPositiveButton("Tutup", null)
+            .show()
     }
 
     private fun loadOrders() {

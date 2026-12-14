@@ -10,7 +10,8 @@ import java.util.Locale
 
 class OrdersAdapter(
     private val onEdit: (OrderModel) -> Unit,
-    private val onDelete: (OrderModel) -> Unit
+    private val onDelete: (OrderModel) -> Unit,
+    private val onQrCode: (OrderModel) -> Unit
 ) : RecyclerView.Adapter<OrdersAdapter.OrderViewHolder>() {
     private var orders = emptyList<OrderModel>()
 
@@ -20,7 +21,7 @@ class OrdersAdapter(
             parent,
             false
         )
-        return OrderViewHolder(binding, onEdit, onDelete)
+        return OrderViewHolder(binding, onEdit, onDelete, onQrCode)
     }
 
     override fun onBindViewHolder(holder: OrderViewHolder, position: Int) {
@@ -37,7 +38,8 @@ class OrdersAdapter(
     class OrderViewHolder(
         private val binding: ItemOrderBinding,
         private val onEdit: (OrderModel) -> Unit,
-        private val onDelete: (OrderModel) -> Unit
+        private val onDelete: (OrderModel) -> Unit,
+        private val onQrCode: (OrderModel) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
         fun bind(order: OrderModel) {
             binding.orderCustomer.text = order.nama_pelanggan
@@ -47,6 +49,7 @@ class OrdersAdapter(
             binding.orderStatus.text = "Status: ${order.status}"
             binding.editOrderButton.setOnClickListener { onEdit(order) }
             binding.deleteOrderButton.setOnClickListener { onDelete(order) }
+            binding.qrCodeOrderButton.setOnClickListener { onQrCode(order) }
         }
     }
 }
