@@ -1,12 +1,12 @@
 package com.example.projeklaundry_danis
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -15,6 +15,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.projeklaundry_danis.data.api.SupabaseApiClient
 import com.example.projeklaundry_danis.data.model.OrderModel
+import com.example.projeklaundry_danis.data.model.ServiceModel
+import com.example.projeklaundry_danis.databinding.DialogOrderQrBinding
 import com.example.projeklaundry_danis.databinding.FragmentOrdersBinding
 import com.example.projeklaundry_danis.utils.QrCodeHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -29,6 +31,9 @@ class OrdersFragment : Fragment() {
     private var _binding: FragmentOrdersBinding? = null
     private val binding get() = _binding!!
     private lateinit var ordersAdapter: OrdersAdapter
+    private var allOrders = emptyList<OrderModel>()
+    private var showCompleted = false
+    private var latestActiveOrder: OrderModel? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,12 +49,63 @@ class OrdersFragment : Fragment() {
         ordersAdapter = OrdersAdapter(
             onEdit = ::showOrderDialog,
             onDelete = ::confirmDeleteOrder,
-            onQrCode = ::showQrCodeDialog
+            onQrCode = ::showQrCodeDialog,
+            onOpen = ::openOrderDetail,
+            onReorder = ::reorder
         )
         binding.ordersRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.ordersRecyclerView.adapter = ordersAdapter
         binding.addOrderButton.setOnClickListener { showOrderDialog(null) }
-        loadOrders()
+        binding.orderFilterGroup.check(binding.activeOrdersFilter.id)
+        binding.orderFilterGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                showCompleted = checkedId == binding.completedOrdersFilter.id
+                applyOrderFilter()
+            }
+        }
+        binding.trackActiveOrderButton.setOnClickListener {
+            latestActiveOrder?.let(::openTracking)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::ordersAdapter.isInitialized && view != null) loadOrders()
+    }
+
+    private fun applyOrderFilter() {
+        val filtered = allOrders.filter { OrdersAdapter.isOrderCompleted(it.status) == showCompleted }
+        ordersAdapter.updateOrders(filtered)
+        binding.ordersMessage.text = if (showCompleted) "Belum ada pesanan selesai" else "Belum ada pesanan aktif"
+        binding.trackActiveOrderButton.visibility =
+            if (!showCompleted && latestActiveOrder != null) View.VISIBLE else View.GONE
+        updateEmptyState()
+    }
+
+    private fun openTracking(order: OrderModel) {
+        val id = order.id
+        if (id == null) {
+            Toast.makeText(requireContext(), "ID pesanan tidak tersedia", Toast.LENGTH_SHORT).show()
+            return
+        }
+        startActivity(Intent(requireContext(), OrderTrackingActivity::class.java)
+            .putExtra(OrderTrackingActivity.EXTRA_ORDER_ID, id))
+    }
+
+    private fun openOrderDetail(order: OrderModel) {
+        startActivity(OrderDetailActivity.intent(requireContext(), order))
+    }
+
+    private fun reorder(order: OrderModel) {
+        OrderDraftManager.selectService(
+            ServiceModel(
+                nama_layanan = order.jenis_layanan,
+                harga = if (order.berat_kg > 0f) (order.total_harga / order.berat_kg).toInt() else order.total_harga,
+                estimasi = "Estimasi mengikuti layanan"
+            )
+        )
+        OrderDraftManager.weightKg = order.berat_kg.coerceAtLeast(0.5f)
+        startActivity(Intent(requireContext(), OrderSetupActivity::class.java))
     }
 
     private fun showQrCodeDialog(order: OrderModel) {
@@ -65,39 +121,20 @@ class OrdersFragment : Fragment() {
             return
         }
 
-        val density = resources.displayMetrics.density
-        val content = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = android.view.Gravity.CENTER_HORIZONTAL
-            val horizontalPadding = (20 * density).toInt()
-            setPadding(horizontalPadding, (8 * density).toInt(), horizontalPadding, 0)
-        }
-        val qrImage = ImageView(context).apply {
-            setImageBitmap(qrCode)
-            contentDescription = "QR Code pesanan ${order.id ?: "-"}"
-            scaleType = ImageView.ScaleType.FIT_CENTER
-        }
-        content.addView(
-            qrImage,
-            LinearLayout.LayoutParams((240 * density).toInt(), (240 * density).toInt())
-        )
+        val dialogBinding = DialogOrderQrBinding.inflate(layoutInflater)
+        dialogBinding.receiptQrImage.setImageBitmap(qrCode)
         val totalFormatted =
             NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID")).format(order.total_harga)
-        content.addView(
-            TextView(context).apply {
-                text = "ID Pesanan: ${order.id ?: "-"}\n" +
-                    "Nama Pelanggan: ${order.nama_pelanggan}\n" +
-                    "Jenis Layanan: ${order.jenis_layanan}\n" +
-                    "Total Harga: $totalFormatted\n" +
-                    "Status: ${order.status}"
-                textSize = 14f
-                setPadding(0, (12 * density).toInt(), 0, (8 * density).toInt())
-            }
-        )
+        dialogBinding.receiptQrInfo.text =
+            "ID Pesanan: ${order.id ?: "-"}\n" +
+                "Nama Pelanggan: ${order.nama_pelanggan}\n" +
+                "Jenis Layanan: ${order.jenis_layanan}\n" +
+                "Total Harga: $totalFormatted\n" +
+                "Status: ${order.status}"
 
         MaterialAlertDialogBuilder(context)
             .setTitle("QR Code Pesanan")
-            .setView(content)
+            .setView(dialogBinding.root)
             .setPositiveButton("Tutup", null)
             .show()
     }
@@ -114,9 +151,11 @@ class OrdersFragment : Fragment() {
                         showError("Server tidak mengembalikan data pesanan")
                         return@launch
                     }
-                    ordersAdapter.updateOrders(orders)
-                    binding.ordersMessage.text = "Belum ada pesanan"
-                    updateEmptyState()
+                    allOrders = orders.sortedByDescending { it.id ?: -1 }
+                    latestActiveOrder = allOrders.firstOrNull {
+                        !OrdersAdapter.isOrderCompleted(it.status)
+                    }
+                    applyOrderFilter()
                 } else {
                     showError("Gagal memuat pesanan (${response.code()})")
                 }

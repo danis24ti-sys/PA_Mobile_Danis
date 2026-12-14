@@ -36,6 +36,52 @@ class ProfileFragment : Fragment() {
             )
         }
 
+        val name = SessionManager.name(requireContext())
+        binding.profileName.text = name
+        binding.profilePhone.text = SessionManager.phone(requireContext())
+            .ifBlank { SessionManager.email(requireContext()) }
+        binding.profileInitials.text = name.split(Regex("\\s+"))
+            .filter(String::isNotBlank)
+            .take(2)
+            .mapNotNull { it.firstOrNull()?.uppercaseChar() }
+            .joinToString("")
+            .ifBlank { "B" }
+
+        binding.savedAddressMenu.setOnClickListener {
+            startActivity(Intent(requireContext(), SelectAddressActivity::class.java))
+        }
+        binding.accountSecurityMenu.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Keamanan akun")
+                .setMessage("Akun terdaftar dengan ${SessionManager.email(requireContext()).ifBlank { "nomor ponsel yang tersimpan" }}.")
+                .setPositiveButton("Mengerti", null)
+                .show()
+        }
+        binding.notificationSettingsMenu.setOnClickListener {
+            startActivity(Intent(requireContext(), NotificationActivity::class.java))
+        }
+        binding.helpCenterMenu.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Pusat bantuan")
+                .setMessage("Hubungi tim bersih. melalui menu Hubungi Bersih jika kamu membutuhkan bantuan.")
+                .setPositiveButton("Tutup", null)
+                .show()
+        }
+        binding.contactMenu.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Hubungi Bersih")
+                .setMessage("Silakan hubungi outlet Bersih tempat pesananmu dibuat untuk bantuan langsung.")
+                .setPositiveButton("Mengerti", null)
+                .show()
+        }
+        binding.termsMenu.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Syarat & Ketentuan")
+                .setMessage("Pesanan diproses sesuai layanan dan jadwal yang dipilih. Harga akhir dapat mengikuti berat aktual cucian.")
+                .setPositiveButton("Tutup", null)
+                .show()
+        }
+
         binding.tvDevProfileMenu.setOnClickListener {
             val intent = Intent(requireContext(), DeveloperActivity::class.java)
             startActivity(intent)
@@ -49,8 +95,7 @@ class ProfileFragment : Fragment() {
                     dialog.dismiss()
                 }
                 .setPositiveButton("Ya") { _, _ ->
-                    val sharedPreferences = requireActivity().getSharedPreferences("LaundryPrefs", Context.MODE_PRIVATE)
-                    sharedPreferences.edit().putBoolean("isLogin", false).apply()
+                    SessionManager.clear(requireContext())
 
                     val intent = Intent(requireContext(), LoginActivity::class.java)
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

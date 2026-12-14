@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✓" android:textColor="#22A05C" android:textSize="64sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pembayaran diterima!" android:textColor="?attr/colorOnSurface" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingVertical="8dp" android:text="Terima kasih, pesananmu sedang kami siapkan." android:textColor="?attr/colorOnSurfaceVariant" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="16dp" app:cardBackgroundColor="@color/app_card_surface">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/successServiceText" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/colorOnSurface" />
+                <TextView android:id="@+id/successPaymentMethodText" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:textColor="?attr/colorOnSurface" />
+                <TextView android:id="@+id/successAmountText" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:textColor="?attr/colorOnSurface" android:textStyle="bold" />
+                <TextView android:id="@+id/successOrderIdText" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="22dp" android:text="Selanjutnya" android:textColor="?attr/colorOnSurface" android:textSize="19sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" android:text="✓  Siapkan cucianmu&#10;&#10;◷  Kurir datang sesuai jadwal&#10;&#10;◷  Kami timbang &amp; konfirmasi" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="16sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/backHomeButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Kembali ke beranda" app:cornerRadius="12dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/trackSuccessfulOrderButton" style="?attr/materialButtonOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Lacak pesanan" app:cornerRadius="12dp" />
+    </LinearLayout>
+</ScrollView>

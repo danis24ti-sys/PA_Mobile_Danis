@@ -26,21 +26,10 @@ class SplashActivity : AppCompatActivity() {
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Cek status login dari SharedPreferences
-        val sharedPreferences = getSharedPreferences("LaundryPrefs", MODE_PRIVATE)
-        val isLogin = sharedPreferences.getBoolean("isLogin", false)
-
-        // Tunda selama 1.5 detik (1500 ms) sebelum navigasi
         Handler(Looper.getMainLooper()).postDelayed({
-            if (isLogin) {
-                // Jika sudah login, langsung ke HomeActivity
-                val intent = Intent(this, HomeActivity::class.java)
-                startActivity(intent)
-            } else {
-                // Jika belum login, ke LoginActivity
-                val intent = Intent(this, LoginActivity::class.java)
-                startActivity(intent)
-            }
+            val destination = if (SessionManager.isLoggedIn(this)) MainActivity::class.java
+            else OnboardingActivity::class.java
+            startActivity(Intent(this, destination))
             finish()
         }, 1500)
     }

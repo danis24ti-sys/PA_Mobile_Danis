@@ -67,14 +67,19 @@ class RegisterActivity : AppCompatActivity() {
                             )
                         )
                         if (response.isSuccessful) {
-                            val intent = Intent(this@RegisterActivity, OtpActivity::class.java).apply {
-                                putExtra("EXTRA_FULL_NAME", fullName)
-                                putExtra("EXTRA_PHONE", phone)
-                                putExtra("EXTRA_USERNAME", username)
-                                putExtra("EXTRA_EMAIL", email)
-                                putExtra("EXTRA_PASSWORD", password)
+                            val createdUser = response.body()?.firstOrNull()
+                                ?: UserModel(
+                                    nama = fullName,
+                                    email = email,
+                                    password = password,
+                                    no_hp = phone
+                                )
+                            SessionManager.save(this@RegisterActivity, createdUser)
+                            val intent = Intent(this@RegisterActivity, MainActivity::class.java).apply {
+                                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                             }
                             startActivity(intent)
+                            finish()
                         } else {
                             val details = response.errorBody()?.string()?.takeIf(String::isNotBlank)
                             Toast.makeText(
@@ -104,7 +109,8 @@ class RegisterActivity : AppCompatActivity() {
 
         // Aksi Tautan Sudah punya akun? Masuk
         binding.tvLoginLink.setOnClickListener {
-            finish() // Kembali ke LoginActivity
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
         }
     }
 }

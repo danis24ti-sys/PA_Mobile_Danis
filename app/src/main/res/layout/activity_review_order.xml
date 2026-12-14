@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Beri Ulasan" android:textColor="?attr/colorOnSurface" android:textSize="26sp" android:textStyle="bold" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="16dp" app:cardBackgroundColor="@color/app_card_surface">
+            <TextView android:id="@+id/reviewServiceText" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:textColor="?attr/colorOnSurface" android:textSize="16sp" android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="18dp" android:text="Bagaimana pengalamanmu?" android:textColor="?attr/colorOnSurface" android:textSize="18sp" android:textStyle="bold" />
+        <RatingBar android:id="@+id/reviewRating" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:numStars="5" android:rating="5" android:stepSize="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="16dp" android:text="Apa yang kamu suka?" android:textColor="?attr/colorOnSurface" android:textSize="17sp" android:textStyle="bold" />
+        <com.google.android.material.chip.ChipGroup android:id="@+id/reviewTags" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" app:singleSelection="false">
+            <com.google.android.material.chip.Chip android:id="@+id/tagFast" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checkable="true" android:text="Cepat" />
+            <com.google.android.material.chip.Chip android:id="@+id/tagNeat" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checkable="true" android:text="Rapi" />
+            <com.google.android.material.chip.Chip android:id="@+id/tagFragrant" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checkable="true" android:text="Wangi" />
+            <com.google.android.material.chip.Chip android:id="@+id/tagOnTime" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checkable="true" android:text="Tepat waktu" />
+        </com.google.android.material.chip.ChipGroup>
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Ceritakan pengalamanmu">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/reviewCommentInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:minLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/hideReviewNameCheckbox" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sembunyikan nama saya" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/sendReviewButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Kirim ulasan" />
+    </LinearLayout>
+</ScrollView>

@@ -47,6 +47,7 @@
                     android:backgroundTint="?attr/colorSecondaryContainer"
                     android:layout_marginRight="16dp">
                     <TextView
+                        android:id="@+id/profileInitials"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="NP"
@@ -62,16 +63,18 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
                     <TextView
+                        android:id="@+id/profileName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kylian Danis"
+                        android:text="Nama pengguna"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface" />
                     <TextView
+                        android:id="@+id/profilePhone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kylian.Danis@gSmail.com"
+                        android:text="Nomor ponsel"
                         android:textSize="13sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:layout_marginTop="2dp" />
@@ -107,6 +110,7 @@
                 android:paddingHorizontal="16dp">
 
                 <TextView
+                    android:id="@+id/savedAddressMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="📍 Alamat tersimpan"
@@ -116,6 +120,7 @@
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant"/>
 
                 <TextView
+                    android:id="@+id/accountSecurityMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="🔒 Keamanan akun"
@@ -125,6 +130,7 @@
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant"/>
 
                 <TextView
+                    android:id="@+id/notificationSettingsMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="🔔 Pengaturan notifikasi"
@@ -144,6 +150,7 @@
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant"/>
 
                 <TextView
+                    android:id="@+id/helpCenterMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="❓ Pusat bantuan"
@@ -153,9 +160,20 @@
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant"/>
 
                 <TextView
+                    android:id="@+id/termsMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="📄 Syarat &amp; privasi"
+                    android:textSize="15sp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:paddingVertical="14dp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant"/>
+
+                <TextView
+                    android:id="@+id/contactMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="☎ Hubungi Bersih"
                     android:textSize="15sp"
                     android:textColor="?attr/colorOnSurface"
                     android:paddingVertical="14dp" />

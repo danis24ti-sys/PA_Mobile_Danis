@@ -1,5 +1,6 @@
 package com.example.projeklaundry_danis
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputType
@@ -39,7 +40,8 @@ class ServicesFragment : Fragment() {
 
         servicesAdapter = ServicesAdapter(
             onEdit = ::showServiceDialog,
-            onDelete = ::confirmDeleteService
+            onDelete = ::confirmDeleteService,
+            onSelect = ::openServiceDetail
         )
         binding.servicesRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.servicesRecyclerView.adapter = servicesAdapter
@@ -58,6 +60,15 @@ class ServicesFragment : Fragment() {
             }
 
             override fun afterTextChanged(s: Editable?) = Unit
+        })
+    }
+
+    private fun openServiceDetail(service: ServiceModel) {
+        startActivity(Intent(requireContext(), ServiceDetailActivity::class.java).apply {
+            putExtra(ServiceDetailActivity.EXTRA_ID, service.id ?: -1)
+            putExtra(ServiceDetailActivity.EXTRA_NAME, service.nama_layanan)
+            putExtra(ServiceDetailActivity.EXTRA_PRICE, service.harga)
+            putExtra(ServiceDetailActivity.EXTRA_ESTIMATE, service.estimasi)
         })
     }
 

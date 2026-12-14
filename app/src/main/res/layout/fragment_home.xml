@@ -29,26 +29,28 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Lokasi Pengantaran"
+                    android:text="Alamat aktif"
                     android:textSize="12sp"
                     android:textColor="?attr/colorOnSurfaceVariant" />
 
                 <TextView
+                    android:id="@+id/activeAddress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Jl. Puncak Sari No. 12, Rumbai 📍"
+                    android:text="Jl. Puncak Sari No. 12, Rumbai"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
 
-            <ImageView
+            <ImageButton
+                android:id="@+id/notificationsButton"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:src="@drawable/ic_washing_machine"
-                android:background="?attr/colorSecondaryContainer"
-                android:padding="8dp"
-                android:contentDescription="Notifikasi" />
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_dialog_info"
+                android:contentDescription="Notifikasi"
+                app:tint="?attr/colorPrimary" />
 
             <ImageButton
                 android:id="@+id/infoButton"
@@ -65,6 +67,7 @@
 
         <!-- Greeting Card -->
         <TextView
+            android:id="@+id/greetingText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Halo, Danis!"
@@ -148,6 +151,7 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/categoryKiloan"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -182,6 +186,7 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/categorySatuan"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -222,6 +227,7 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/categorySetrika"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -255,6 +261,7 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/categoryExpress"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -295,7 +302,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
             android:text="Lihat Semua Layanan"
-            app:icon="@drawable/ic_nav_products"
+            app:icon="@drawable/ic_nav_services"
             app:iconGravity="textStart" />
 
         <!-- Status Pesanan Aktif -->
@@ -309,6 +316,7 @@
             android:layout_marginBottom="12dp" />
 
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/activeOrderCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
@@ -331,18 +339,20 @@
                     android:layout_marginBottom="8dp">
 
                     <TextView
+                        android:id="@+id/activeOrderTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Cuci Kiloan Regular (4.5 kg)"
+                        android:text="Belum ada pesanan"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface" />
 
                     <TextView
+                        android:id="@+id/activeOrderStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sedang Dicuci"
+                        android:text="-"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         android:textColor="?attr/colorOnPrimaryContainer"
@@ -352,20 +362,31 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/activeOrderInfo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="No. Resi: BSRH-882910 • Estimasi selesai besok"
+                    android:text="Pesanan terbaru dari akun Anda akan tampil di sini."
                     android:textSize="12sp"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:layout_marginBottom="12dp" />
 
                 <ProgressBar
+                    android:id="@+id/activeOrderProgress"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
                     android:layout_height="8dp"
                     android:progress="60"
+                    android:visibility="gone"
                     android:progressTint="?attr/colorPrimary"
                     android:background="?attr/colorOutlineVariant" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/trackOrderButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Lacak"
+                    app:cornerRadius="12dp" />
 
             </LinearLayout>
 

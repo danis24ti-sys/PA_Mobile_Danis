@@ -1,55 +1,74 @@
 package com.example.projeklaundry_danis
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.projeklaundry_danis.databinding.ActivityMainBinding
+import androidx.fragment.app.Fragment
+import com.example.projeklaundry_danis.databinding.ActivityHomeBinding
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityMainBinding
+    private lateinit var binding: ActivityHomeBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         // Inisialisasi View Binding
-        binding = ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Handle edge-to-edge window insets
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
         }
 
-        // Tombol Mulai Sekarang -> Berpindah ke LoginActivity
-        binding.btnStart.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-        }
-
-        // Tombol Kunjungi Website Layanan
-        binding.btnWebsite.setOnClickListener {
-            val url = "https://bersih.app/layanan"
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            try {
-                startActivity(intent)
-            } catch (_: Exception) {
-                Toast.makeText(this, "Tidak dapat membuka browser", Toast.LENGTH_SHORT).show()
+        if (savedInstanceState == null) {
+            val openOrders = intent.getBooleanExtra("open_orders", false)
+            val destination = when {
+                openOrders -> R.id.nav_orders
+                intent.getBooleanExtra("open_home", false) -> R.id.nav_home
+                else -> R.id.nav_home
             }
+            showFragment(if (destination == R.id.nav_orders) OrdersFragment() else HomeFragment())
+            binding.bottomNav.selectedItemId = destination
         }
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> showFragment(HomeFragment())
+                R.id.nav_services -> showFragment(ServicesFragment())
+                R.id.nav_orders -> showFragment(OrdersFragment())
+                R.id.nav_profile -> showFragment(ProfileFragment())
+                else -> return@setOnItemSelectedListener false
+            }
+            true
+        }
+    }
 
-        // Tombol Profil Developer -> Berpindah ke DeveloperActivity
-        binding.btnDeveloper.setOnClickListener {
-            val intent = Intent(this, DeveloperActivity::class.java)
-            startActivity(intent)
+    fun openServices() {
+        binding.bottomNav.selectedItemId = R.id.nav_services
+    }
+
+    fun openOrders() {
+        binding.bottomNav.selectedItemId = R.id.nav_orders
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra("open_orders", false)) openOrders()
+        if (intent.getBooleanExtra("open_home", false)) {
+            binding.bottomNav.selectedItemId = R.id.nav_home
         }
+    }
+
+    private fun showFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
     }
 }

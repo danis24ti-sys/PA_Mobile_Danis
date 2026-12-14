@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:orientation="vertical">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/backButton" style="?attr/materialButtonOutlinedStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="‹ Kembali" />
+            <TextView android:id="@+id/serviceNameText" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/colorOnSurface" android:textSize="28sp" android:textStyle="bold" />
+            <TextView android:id="@+id/servicePriceText" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:id="@+id/serviceEstimateText" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" android:paddingBottom="18dp" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="15sp" />
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="16dp" app:cardBackgroundColor="?attr/colorSecondaryContainer">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sudah termasuk" android:textColor="?attr/colorOnSurface" android:textSize="17sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="• Cuci terpisah&#10;• Kering, setrika &amp; lipat&#10;• Pewangi lembut" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="22dp" android:text="Catatan layanan" android:textColor="?attr/colorOnSurface" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:id="@+id/serviceNoteText" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" android:text="Harga akhir dapat menyesuaikan berat aktual pakaian. Pakaian ditangani dengan teliti." android:textColor="?attr/colorOnSurfaceVariant" android:textSize="15sp" />
+        </LinearLayout>
+    </ScrollView>
+    <com.google.android.material.button.MaterialButton android:id="@+id/selectServiceButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="20dp" android:text="Pilih layanan" app:cornerRadius="12dp" />
+</LinearLayout>

@@ -13,6 +13,12 @@ import retrofit2.http.POST
 import retrofit2.http.Query
 
 interface SupabaseApiService {
+    @GET("users")
+    suspend fun loginUser(
+        @Query("or") accountFilter: String,
+        @Query("password") passwordFilter: String
+    ): Response<List<UserModel>>
+
     @POST("users")
     @Headers("Prefer: return=representation")
     suspend fun registerUser(@Body user: UserModel): Response<List<UserModel>>
@@ -36,6 +42,9 @@ interface SupabaseApiService {
 
     @GET("orders")
     suspend fun getOrders(): Response<List<OrderModel>>
+
+    @GET("orders")
+    suspend fun getOrder(@Query("id") idFilter: String): Response<List<OrderModel>>
 
     @POST("orders")
     @Headers("Prefer: return=representation")

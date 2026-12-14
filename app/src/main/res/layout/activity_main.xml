@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
-    android:padding="24dp"
-    tools:context=".MainActivity">
+    android:padding="24dp">
 
     <!-- Logo Aplikasi -->
     <TextView
@@ -40,7 +38,7 @@
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/welcome_title"
+        android:text="Baju bersih. Hari lebih ringan."
         android:textSize="26sp"
         android:textStyle="bold"
         android:textColor="?attr/colorOnSurface"
@@ -70,48 +68,25 @@
         android:id="@+id/btnStart"
         android:layout_width="0dp"
         android:layout_height="56dp"
-        android:text="@string/btn_start"
+        android:text="Mulai sekarang"
         android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="?attr/colorOnPrimary"
         android:backgroundTint="?attr/colorPrimary"
         app:cornerRadius="12dp"
-        app:layout_constraintBottom_toTopOf="@id/btnWebsite"
+        app:layout_constraintBottom_toTopOf="@id/tvLogin"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginBottom="12dp" />
 
-    <!-- Tombol Tambahan 'Kunjungi Website Layanan' -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnWebsite"
-        style="?attr/materialButtonOutlinedStyle"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:text="@string/btn_website"
-        android:textSize="16sp"
-        android:textStyle="bold"
+    <TextView
+        android:id="@+id/tvLogin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sudah punya akun? Masuk"
         android:textColor="?attr/colorPrimary"
-        app:strokeColor="?attr/colorPrimary"
-        app:strokeWidth="2dp"
-        app:cornerRadius="12dp"
-        app:layout_constraintBottom_toTopOf="@id/btnDeveloper"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="12dp" />
-
-    <!-- Tombol Profil Developer -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnDeveloper"
-        style="?attr/materialButtonOutlinedStyle"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:text="Profil Developer"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="?attr/colorPrimary"
-        app:strokeColor="?attr/colorPrimary"
-        app:strokeWidth="2dp"
-        app:cornerRadius="12dp"
+        android:padding="12dp"
+        android:gravity="center"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
